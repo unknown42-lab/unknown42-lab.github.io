@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coding Quiz</title>
+<style>
+  body { font-family: sans-serif; background: #0f172a;
+         color: #e2e8f0; margin: 0; padding: 20px; }
+  .box { max-width: 500px; margin: auto; }
+  h1 { color: #38bdf8; }
+  .opt { display: block; width: 100%; padding: 14px;
+         margin: 8px 0; font-size: 16px; border: none;
+         border-radius: 10px; background: #1e293b;
+         color: #e2e8f0; text-align: left; }
+  .right { background: #16a34a !important; }
+  .wrong { background: #dc2626 !important; }
+  #next { padding: 12px 20px; font-size: 16px; border: none;
+          border-radius: 10px; background: #38bdf8;
+          color: #0f172a; display: none; }
+  a { color: #38bdf8; }
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>🧠 Coding Quiz</h1>
+  <p id="info"></p>
+  <h2 id="question"></h2>
+  <div id="options"></div>
+  <button id="next">Agla ➡️</button>
+  <p><a href="index.html">← Home</a></p>
+</div>
+
+<script>
+const quiz = [
+  { q: "Python mein loop band karne ke liye?",
+    opts: ["stop", "break", "exit", "end"], ans: 1 },
+  { q: "Error se program ko crash hone se kaun bachata hai?",
+    opts: ["if/else", "for", "try/except", "def"], ans: 2 },
+  { q: "Website ka design (rang, font) kisse banta hai?",
+    opts: ["HTML", "Python", "CSS", "Git"], ans: 2 },
+  { q: "Secret files ko GitHub se door kaun rakhta hai?",
+    opts: [".gitignore", "README", "token.txt", "git push"], ans: 0 },
+  { q: "Python mein function kis keyword se banta hai?",
+    opts: ["func", "def", "function", "fn"], ans: 1 },
+];
+
+let i = 0;
+let score = 0;
+const qEl = document.getElementById("question");
+const oEl = document.getElementById("options");
+const info = document.getElementById("info");
+const next = document.getElementById("next");
+
+function show() {
+  const item = quiz[i];
+  info.textContent = `Sawal ${i + 1}/${quiz.length} | Score: ${score}`;
+  qEl.textContent = item.q;
+  oEl.innerHTML = "";
+  next.style.display = "none";
+  item.opts.forEach((text, n) => {
+    const b = document.createElement("button");
+    b.className = "opt";
+    b.textContent = text;
+    b.onclick = () => check(n, b);
+    oEl.appendChild(b);
+  });
+}
+
+function check(n, btn) {
+  const buttons = oEl.querySelectorAll("button");
+  buttons.forEach(b => b.disabled = true);
+  if (n === quiz[i].ans) {
+    btn.classList.add("right");
+    score++;
+  } else {
+    btn.classList.add("wrong");
+    buttons[quiz[i].ans].classList.add("right");
+  }
+  info.textContent = `Sawal ${i + 1}/${quiz.length} | Score: ${score}`;
+  next.style.display = "inline-block";
+}
+
+function finish() {
+  let best = 0;
+  try { best = Number(localStorage.getItem("best")) || 0; } catch (e) {}
+  if (score > best) {
+    best = score;
+    try { localStorage.setItem("best", best); } catch (e) {}
+  }
+  qEl.textContent = `Khatam! 🎉 Score: ${score}/${quiz.length}`;
+  info.textContent = `🏆 Best score: ${best}`;
+  oEl.innerHTML = "";
+  next.textContent = "Dobara khelo 🔄";
+  next.style.display = "inline-block";
+}
+
+next.onclick = () => {
+  if (i >= quiz.length) { location.reload(); return; }
+  i++;
+  if (i < quiz.length) show();
+  else finish();
+};
+
+show();
+</script>
+</body>
+</html>
