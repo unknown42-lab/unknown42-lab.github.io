@@ -26,6 +26,7 @@
 <div id="scores">Aap: 0 | Computer: 0 | Draw: 0</div>
 <select id="mode">
   <option value="easy">😊 Easy</option>
+  <option value="medium">🙂 Medium</option>
   <option value="hard">😈 Hard</option>
 </select>
 <div class="grid" id="grid"></div>
@@ -90,9 +91,11 @@ function bestMove() {
 
 function computerMove() {
   const free = empties(board);
-  const easy = document.getElementById("mode").value === "easy";
+  const mode = document.getElementById("mode").value;
+  const chance = { easy: 0.6, medium: 0.3, hard: 0 }[mode];
+
   let i;
-  if (easy && Math.random() < 0.6) {
+  if (Math.random() < chance) {
     i = free[Math.floor(Math.random() * free.length)];
   } else {
     i = bestMove();
