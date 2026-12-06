@@ -3,32 +3,108 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mera Portfolio</title>
+<title>unknown42-lab | Portfolio</title>
 <style>
-  body { font-family: sans-serif; background: #0f172a; color: #e2e8f0;
-         margin: 0; padding: 20px; }
-  h1 { color: #38bdf8; }
-  .card { background: #1e293b; padding: 15px; border-radius: 12px;
-          margin: 12px 0; }
+  body { font-family: sans-serif; background: #0f172a;
+         color: #e2e8f0; margin: 0; padding: 20px;
+         line-height: 1.5; }
+  .box { max-width: 700px; margin: auto; }
+  h1 { color: #38bdf8; margin-bottom: 0; }
+  h2 { color: #38bdf8; margin-top: 32px;
+       border-bottom: 1px solid #334155; padding-bottom: 6px; }
+  .sub { color: #94a3b8; margin-top: 4px; }
+  .chips span { display: inline-block; background: #1e293b;
+       padding: 6px 12px; border-radius: 20px;
+       margin: 4px 2px; font-size: 14px; }
+  .grid { display: grid; gap: 12px;
+       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  .card { background: #1e293b; padding: 16px;
+       border-radius: 14px; }
+  .card h3 { margin: 0 0 6px; }
+  .card p { margin: 0 0 12px; color: #cbd5e1; font-size: 14px; }
+  .btn { display: inline-block; background: #38bdf8;
+       color: #0f172a; padding: 8px 14px; border-radius: 10px;
+       text-decoration: none; font-weight: bold; font-size: 14px; }
+  .btn.code { background: #334155; color: #e2e8f0; }
+  footer { margin-top: 40px; color: #64748b;
+       text-align: center; font-size: 14px; }
   a { color: #38bdf8; }
 </style>
 </head>
 <body>
-  <h1>Namaste! 👋</h1>
-  <p>Main phone par Termux aur Python se coding seekh raha hoon.</p>
-  
-  <h2>Mere Projects</h2>
-  <div class="card">🔋 Battery Alert – battery low hone par bolta hai</div>
-  <div class="card">🔦 Torch Blinker – torch ko blink karta hai</div>
-  <div class="card">💬 Daily Quote – roz ek motivational notification</div>
-  <div class="card">🗣️ Bolne wala Calculator</div>
-  <div class="card">🐍 <a href="snake.html">Snake Game khelo!</a></div>                                        
-  <div class="card">❌⭕ <a href="tictactoe.html">Tic-Tac-Toe vs Computer</a></div>
-  <div class="card">🧠 <a href="quiz.html">Coding Quiz khelo!</a></div>
-  <p>Code dekho:
-  <a href="https://github.com/unknown42-lab/my-termux-projects">GitHub</a></p>
+<div class="box">
+
+<h1>Namaste! 👋</h1>
+<p class="sub">Main <b>unknown42-lab</b> hoon. Main sirf apne Android
+phone par Termux se coding seekh raha hoon, aur ye saare projects
+maine phone par hi, free mein banaye hain. 📱</p>
+
+<h2>🛠️ Skills</h2>
+<div class="chips">
+  <span>🐍 Python</span><span>🌐 HTML</span><span>🎨 CSS</span>
+  <span>⚡ JavaScript</span><span>🗄️ SQLite</span>
+  <span>🤖 Telegram Bot API</span><span>📱 Termux:API</span>
+  <span>🔀 Git &amp; GitHub</span>
+</div>
+
+<h2>🎮 Games — abhi khelo!</h2>
+<div class="grid">
+  <div class="card">
+    <h3>🐍 Snake</h3>
+    <p>Classic snake, swipe se khelo. Deewar ke paar nikalta hai!</p>
+    <a class="btn" href="snake.html">▶ Khelo</a>
+  </div>
+  <div class="card">
+    <h3>❌⭕ Tic-Tac-Toe</h3>
+    <p>Computer se khelo. Hard mode Minimax AI se kabhi nahi haarta 😈</p>
+    <a class="btn" href="tictactoe.html">▶ Khelo</a>
+  </div>
+  <div class="card">
+    <h3>🧠 Coding Quiz</h3>
+    <p>Python aur web basics par chhota quiz, best score save hota hai.</p>
+    <a class="btn" href="quiz.html">▶ Khelo</a>
+  </div>
+</div>
+
+<h2>📱 Termux Projects</h2>
+<div class="grid">
+  <div class="card">
+    <h3>🤖 Telegram Bot</h3>
+    <p>Battery, quote, mausam, aur door se torch control. Owner lock ke saath.</p>
+    <a class="btn code" href="https://github.com/unknown42-lab/my-termux-projects/blob/main/bot.py">💻 Code</a>
+  </div>
+  <div class="card">
+    <h3>💰 Expense Tracker</h3>
+    <p>Web app jo kharche SQLite database mein save kare aur category-wise dikhaye.</p>
+    <a class="btn code" href="https://github.com/unknown42-lab/my-termux-projects/blob/main/expense.py">💻 Code</a>
+  </div>
+  <div class="card">
+    <h3>📱 Phone Remote</h3>
+    <p>Browser ke buttons se phone ki torch, vibration aur awaaz control.</p>
+    <a class="btn code" href="https://github.com/unknown42-lab/my-termux-projects/blob/main/remote.py">💻 Code</a>
+  </div>
+  <div class="card">
+    <h3>🗂️ Downloads Organizer</h3>
+    <p>Download folder ki files ko type ke hisaab se baant-ta hai. Preview aur undo ke saath.</p>
+    <a class="btn code" href="https://github.com/unknown42-lab/my-termux-projects/blob/main/organizer.py">💻 Code</a>
+  </div>
+  <div class="card">
+    <h3>🔋 Battery Alert</h3>
+    <p>Battery low hone par bolta hai, background mein har 15 min check.</p>
+    <a class="btn code" href="https://github.com/unknown42-lab/my-termux-projects/blob/main/battery_once.py">💻 Code</a>
+  </div>
+  <div class="card">
+    <h3>✨ Aur bhi</h3>
+    <p>Bolne wala calculator, to-do list, daily quote, torch blinker.</p>
+    <a class="btn code" href="https://github.com/unknown42-lab/my-termux-projects">📂 Saare projects</a>
+  </div>
+</div>
+
+<footer>
+  Phone par bana 📱 · Ek project, ek din 🚀<br>
+  <a href="https://github.com/unknown42-lab">GitHub: unknown42-lab</a>
+</footer>
+
+</div>
 </body>
 </html>
-   
-    
- 
